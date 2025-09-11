@@ -86,6 +86,46 @@ let getByLearnerClass = async (req, res) => {
   if (results.length == 0)
     res.status(404).json({ msg: `❌ Class/learner Not Found` });
   else res.json(results);
-}
+};
+let addScoreToArray = async (req, res) => {
+  let query = {
+    _id: new ObjectId(req.params.id),
+  };
 
-export default { getAll, createOne, getById, getByLearnerId, getByClassId, getByLearnerClass };
+  let updateObj = {
+    $push: { scores: req.body },
+  };
+
+  // Choose collection
+  let grades = await db.collection("grades");
+
+  // Perform Action
+  let result = await grades.updateOne(query, updateObj);
+
+  // Return Results
+  res.json(result);
+};
+
+let deleteGrade = async (req, res) => {
+  let query = {
+    _id: new ObjectId(req.params.id),
+  };
+
+  // Choose collection
+  let grades = await db.collection("grades");
+
+  let result = await grades.deleteOne(query);
+
+  res.json(result);
+};
+
+export default {
+  getAll,
+  createOne,
+  getById,
+  getByLearnerId,
+  getByClassId,
+  getByLearnerClass,
+  addScoreToArray,
+  deleteGrade,
+};

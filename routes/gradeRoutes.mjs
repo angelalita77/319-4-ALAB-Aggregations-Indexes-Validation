@@ -24,36 +24,8 @@ router
   .get(gradeCTRL.getById)
   //  @desc: Patch Add to scores array
   //  @access: Public
-  .patch(async (req, res) => {
-    let query = {
-      _id: new ObjectId(req.params.id),
-    };
-
-    let updateObj = {
-      $push: { scores: req.body },
-    };
-
-    // Choose collection
-    let grades = await db.collection("grades");
-
-    // Perform Action
-    let result = await grades.updateOne(query, updateObj);
-
-    // Return Results
-    res.json(result);
-  })
-  .delete(async (req, res) => {
-    let query = {
-      _id: new ObjectId(req.params.id),
-    };
-
-    // Choose collection
-    let grades = await db.collection("grades");
-
-    let result = await grades.deleteOne(query);
-
-    res.json(result);
-  });
+  .patch(gradeCTRL.addScoreToArray)
+  .delete(gradeCTRL.deleteGrade);
 
 //  @route: GET /api/grades/:id/learner
 //  @desc: Get Grades by learner ID
