@@ -119,6 +119,40 @@ let deleteGrade = async (req, res) => {
   res.json(result);
 };
 
+let removeFromArray = async (req, res) => {
+  let query = {
+    _id: new ObjectId(req.params.id),
+  };
+  console.log(req.body);
+  let updateObj = {
+    $pull: { scores: req.body },
+  };
+
+  let grades = await db.collection("grades");
+
+  let result = await grades.updateOne(query, updateObj);
+
+  res.json(result);
+};
+
+let deleteLearner = async (req, res) => {
+  let query = { learner_id: Number(req.params.id) };
+
+  let grades = await db.collection("grades");
+  let result = await grades.deleteMany(query);
+
+  res.json(result);
+};
+
+let deleteClass = async (req, res) => {
+  let query = { class_id: Number(req.params.id) };
+
+  let grades = await db.collection("grades");
+  let result = await grades.deleteMany(query);
+
+  res.json(result);
+};
+
 export default {
   getAll,
   createOne,
@@ -128,4 +162,7 @@ export default {
   getByLearnerClass,
   addScoreToArray,
   deleteGrade,
+  removeFromArray,
+  deleteLearner,
+  deleteClass,
 };
